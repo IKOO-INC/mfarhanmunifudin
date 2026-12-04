@@ -14,7 +14,12 @@ from pathlib import Path
 from flask import Flask, request, redirect, url_for, session, render_template, jsonify
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-OVERRIDES_FILE = BASE_DIR / "assets_overrides.json"
+# On Vercel serverless the project filesystem is read-only, so persist overrides
+# to a writable temp path. Locally keep them next to the project.
+if os.environ.get("VERCEL"):
+    OVERRIDES_FILE = Path("/tmp/assets_overrides.json")
+else:
+    OVERRIDES_FILE = BASE_DIR / "assets_overrides.json"
 
 ORIGIN = "https://prathamfolio.com"
 UPLOADS = ORIGIN + "/wp-content/uploads"
