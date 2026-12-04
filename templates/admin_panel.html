@@ -1,0 +1,58 @@
+{% extends "admin_base.html" %}
+{% block title %}Asset Manager - Pratham Folio Admin{% endblock %}
+
+{% block content %}
+<div class="panel-head">
+    <div>
+        <h1>Manajemen URL Aset</h1>
+        <p class="panel-sub">Ganti URL aset dari URL awal ke image URL baru. Kosongkan field untuk mengembalikan ke URL asli.</p>
+    </div>
+    <div class="panel-stat">
+        <span class="badge">{{ overrides_count }} aset diubah</span>
+    </div>
+</div>
+
+<div class="panel-toolbar">
+    <input type="search" id="asset-search" class="search-input" placeholder="Cari aset...">
+    <button class="btn btn-ghost" id="restore-all">Kembalikan Semua ke URL Asli</button>
+</div>
+
+<div class="asset-table-wrap">
+    <table class="asset-table">
+        <thead>
+            <tr>
+                <th>Aset</th>
+                <th>URL Asli</th>
+                <th>URL Saat Ini</th>
+                <th class="col-action">Ganti</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr data-key="{{ row.key }}" data-original="{{ row.original }}" data-overridden="{{ '1' if row.overridden else '0' }}">
+                <td class="cell-label">{{ row.label }}</td>
+                <td class="cell-url cell-original"><a href="{{ row.original }}" target="_blank" rel="noopener">{{ row.original }}</a></td>
+                <td class="cell-url cell-current">
+                    <img class="thumb" src="{{ row.current }}" alt="" loading="lazy"
+                         onerror="this.style.display='none'">
+                    <span class="current-text">{{ row.current }}</span>
+                </td>
+                <td class="col-action">
+                    <input type="text" class="input-url" placeholder="{{ row.original }}" value="{{ row.current if row.overridden else '' }}">
+                    <div class="row-actions">
+                        <button class="btn btn-save" data-save="{{ row.key }}">Simpan</button>
+                        {% if row.overridden %}<button class="btn btn-reset" data-reset="{{ row.key }}">Reset</button>{% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div id="toast" class="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+{% endblock %}

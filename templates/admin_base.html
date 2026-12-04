@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin Panel - Pratham Folio{% endblock %}</title>
+    <link rel="icon" href="{{ asset_url('favicon_32') }}" sizes="32x32" />
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-wrap">
+        <header class="admin-header">
+            <div class="admin-brand">
+                <span class="admin-dot"></span>
+                <span>Pratham Folio · Admin</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="/" target="_blank" rel="noopener">Lihat Site</a>
+                {% if session.get('admin') %}
+                <form method="post" action="/admin/logout" class="logout-form">
+                    <button type="submit" class="btn btn-ghost">Logout</button>
+                </form>
+                {% endif %}
+            </nav>
+        </header>
+        <main class="admin-main">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

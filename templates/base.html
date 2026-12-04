@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Pratham - Creative Designer{% endblock %}</title>
+    <meta property="og:title" content="Pratham - Creative Designer" />
+    <meta property="og:description" content="Pratham Hello I'm Pratham I Design to Get Noticed. And Market to be Chosen." />
+    <meta property="og:image" content="{{ asset_url('hero_main') }}" />
+
+    <link rel="icon" href="{{ asset_url('favicon_32') }}" sizes="32x32" />
+    <link rel="icon" href="{{ asset_url('favicon_192') }}" sizes="192x192" />
+    <link rel="apple-touch-icon" href="{{ asset_url('favicon_180') }}" />
+
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+
+    <link rel='stylesheet' id='add_google_fonts-css' href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap' media='all' />
+    <link rel='stylesheet' id='nayla-plugins-css' href='https://prathamfolio.com/wp-content/themes/nayla/css/plugins.css?ver=7.1.5' media='all' />
+    <link rel='stylesheet' id='nayla-style-css' href='https://prathamfolio.com/wp-content/themes/nayla/style.css?ver=7.1.5' media='all' />
+    <link rel='stylesheet' id='elementor-frontend-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='styles-css' href='https://prathamfolio.com/wp-content/plugins/nayla-elementor-extension/assets/css/styles.css?ver=7.1.5' media='all' />
+    <link rel='stylesheet' id='elementor-post-5-css' href='https://prathamfolio.com/wp-content/uploads/elementor/css/post-5.css?ver=1795880910' media='all' />
+    <link rel='stylesheet' id='e-motion-fx-css' href='https://prathamfolio.com/wp-content/plugins/elementor-pro/assets/css/modules/motion-fx.min.css?ver=4.3.2' media='all' />
+    <link rel='stylesheet' id='widget-heading-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='widget-image-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='e-sticky-css' href='https://prathamfolio.com/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css?ver=4.3.2' media='all' />
+    <link rel='stylesheet' id='widget-spacer-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/widget-spacer.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='e-animation-shrink-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/lib/animations/styles/e-animation-shrink.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='widget-nested-tabs-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/widget-nested-tabs.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='widget-video-css' href='https://prathamfolio.com/wp-content/plugins/elementor/assets/css/widget-video.min.css?ver=4.4.2' media='all' />
+    <link rel='stylesheet' id='elementor-post-9903-css' href='https://prathamfolio.com/wp-content/uploads/elementor/css/post-9903.css?ver=1796052059' media='all' />
+    <link rel='stylesheet' id='base-desktop-css' href='https://prathamfolio.com/wp-content/uploads/elementor/css/base-desktop.css?ver=6b0af7ce8036e' media='all' />
+    <link rel='stylesheet' id='base-mobile-css' href='https://prathamfolio.com/wp-content/uploads/elementor/css/base-mobile.css?ver=6b0af7ce8036e' media='(max-width:767px)' />
+    <link rel='stylesheet' id='bdt-uikit-css' href='https://prathamfolio.com/wp-content/plugins/bdthemes-element-pack/assets/css/bdt-uikit.css?ver=3.21.7' media='all' />
+    <link rel='stylesheet' id='ep-helper-css' href='https://prathamfolio.com/wp-content/plugins/bdthemes-element-pack/assets/css/ep-helper.css?ver=9.9.1' media='all' />
+    <link rel='stylesheet' id='elementor-gf-roboto-css' href='https://fonts.googleapis.com/css?family=Roboto:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&display=swap' media='all' />
+    <link rel='stylesheet' id='elementor-gf-robotoslab-css' href='https://fonts.googleapis.com/css?family=Roboto+Slab:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&display=swap' media='all' />
+    <link rel='stylesheet' id='elementor-gf-poppins-css' href='https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&display=swap' media='all' />
+    <link rel='stylesheet' id='elementor-icons-material-design-icons-css' href='https://prathamfolio.com/wp-content/plugins/material-design-icons-for-elementor/assets/material-icons/css/material-icons-regular.css?ver=1.5.1' media='all' />
+
+    <style>
+        body.light{ --mainColor:#191919!important;} body.light{ --mainBackground:#EBEBEB!important;} body.light{ --secondaryBackground:#BCBCBC!important;} body.dark, .light:not(body) { --mainColor:#EBEBEB!important;} body.dark, .light:not(body) { --mainBackground:#191919!important;} body.dark, .light:not(body) { --secondaryBackground:#191919!important;}.site-header { background-color: transparent}.site-header.sticked { background-color: #F1F1F1}
+        .nfg--item { margin-bottom: 75px; }
+        .nfg--filters--wrapper { width: fit-content }
+        :root{--pgal-image-height:50;--pgal-mobile-width:50;}body{--mainColor:#191919;}body{--mainBackground:#EBEBEB;}body{--secondaryBackground:#BCBCBC;}body.dark{--mainColor:#EBEBEB;}body.dark{--mainBackground:#191919;}body.dark{--secondaryBackground:#191919;}
+    </style>
+</head>
+
+<body class="{% block body_class %}home wp-singular page-template-default page page-id-9903 wp-theme-nayla theme-nayla woocommerce-no-js no-sidebar cursor-loading light elementor-default elementor-kit-5 elementor-page elementor-page-9903{% endblock %}">
+
+    <div id="page" class="site">
+
+        <!-- Mouse Cursor -->
+        <div id="mouseCursor" class="dot default cursor-loading"></div>
+        <!--/ Mouse Cursor -->
+
+        <a class="skip-link screen-reader-text" href="#primary">Skip to content</a>
+
+        <div class="menu-overlay"></div>
+
+        <header id="masthead" class="site-header dynamic dark sticky-dark " style="padding-top: 0">
+            <div class="elementor elementor-759 e-con-full wrapper-wide section-normal e-flex default e-con e-parent">
+                <div class="elementor-element elementor-element-cfbb673 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                    <div class="elementor-element elementor-element-e99d345 elementor-widget elementor-widget-naylasitemenu">
+                        <div class="elementor-widget-container">
+                            <nav id="site-navigation" class="main-navigation classic ">
+                                <ul id="menu-main-menu" class="menu main-menu center">
+                                    <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home {% if request.path == '/' %}current-menu-item{% endif %}"><a href="/">Home</a></li>
+                                    <li class="menu-item menu-item-type-post_type menu-item-object-page {% if request.path.startswith('/projects') %}current-menu-item{% endif %}"><a href="/projects/">Projects</a></li>
+                                    <li class="menu-item menu-item-type-post_type menu-item-object-page {% if request.path.startswith('/about') %}current-menu-item{% endif %}"><a href="/about-me/">About Me</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-a4d7024 e-transform elementor-widget elementor-widget-naylabutton">
+                        <div class="elementor-widget-container">
+                            <div class="nayla-button fill icon-right  cursor-default">
+                                <span class="left-icon"><i aria-hidden="true" class="material-icons md-arrow_outward" data-md-icon="arrow_outward"></i></span>
+                                <a target="_self" href="https://wa.link/exqfp4">Let&#039;s Connect</a>
+                                <span class="right-icon"><i aria-hidden="true" class="material-icons md-arrow_outward" data-md-icon="arrow_outward"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header><!-- #masthead -->
+
+        <main id="primary" class="site-main section">
+            {% block content %}{% endblock %}
+        </main><!-- #main -->
+
+        <footer id="footer" class="site-footer section">
+            <div class="elementor elementor-1710 e-con-full wrapper-wide section-normal e-flex default e-con e-parent">
+                <div class="elementor-element elementor-element-95dead4 e-con-full wrapper-wide section-normal e-flex default e-con e-parent">
+                    <div class="elementor-element elementor-element-b2c0ed0 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                        <div class="elementor-element elementor-element-c63ad4e e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                            <div class="elementor-element elementor-element-243e7dd elementor-widget elementor-widget-heading">
+                                <h2 class="elementor-heading-title elementor-size-default">Creative Mindset.<br>Digital Skillset.<br>Marketing Vision.</h2>
+                            </div>
+                        </div>
+                        <div class="elementor-element elementor-element-8f6a161 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                            <div class="elementor-element elementor-element-0f59d28 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                                <div class="elementor-element elementor-element-cf6198f elementor-widget elementor-widget-heading">
+                                    <h2 class="elementor-heading-title elementor-size-default">Quick Links</h2>
+                                </div>
+                                <div class="elementor-element elementor-element-baba8a3 elementor-widget elementor-widget-naylasitemenu">
+                                    <div class="elementor-widget-container">
+                                        <nav id="site-navigation" class="main-navigation classic vertical ">
+                                            <ul id="menu-main-menu-1" class="menu main-menu left">
+                                                <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home {% if request.path == '/' %}current-menu-item{% endif %}"><a href="/">Home</a></li>
+                                                <li class="menu-item menu-item-type-post_type menu-item-object-page {% if request.path.startswith('/projects') %}current-menu-item{% endif %}"><a href="/projects/">Projects</a></li>
+                                                <li class="menu-item menu-item-type-post_type menu-item-object-page {% if request.path.startswith('/about') %}current-menu-item{% endif %}"><a href="/about-me/">About Me</a></li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="elementor-element elementor-element-b26cea3 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                            <div class="elementor-element elementor-element-2bcdfc2 elementor-widget elementor-widget-heading">
+                                <h2 class="elementor-heading-title elementor-size-default">Connect Me On</h2>
+                            </div>
+                            <div class="elementor-element elementor-element-935e911 elementor-widget elementor-widget-heading">
+                                <h2 class="elementor-heading-title elementor-size-default"><a href="https://www.instagram.com/prathaam.shah/">Instagram</a></h2>
+                            </div>
+                            <div class="elementor-element elementor-element-7d64d0f elementor-widget elementor-widget-heading">
+                                <h2 class="elementor-heading-title elementor-size-default"><a href="https://www.linkedin.com/in/pratham-shah19/">LinkedIn</a></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-b1105d7 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                        <div class="elementor-element elementor-element-4d73bc1 elementor-widget elementor-widget-heading">
+                            <h2 class="elementor-heading-title elementor-size-default">Pratham</h2>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-021d603 e-con-full wrapper-wide section-normal e-flex default e-con e-child">
+                        <div class="elementor-element elementor-element-afffb9f elementor-widget elementor-widget-heading">
+                            <h2 class="elementor-heading-title elementor-size-default">Proudly Crafted in India
+</h2>
+                        </div>
+                        <div class="elementor-element elementor-element-f11ef78 elementor-widget elementor-widget-heading">
+                            <h2 class="elementor-heading-title elementor-size-default">©2026 Pratham Shah
+</h2>
+                        </div>
+                        <div class="elementor-element elementor-element-cba39ad elementor-widget elementor-widget-heading">
+                            <h2 class="elementor-heading-title elementor-size-default">All Rights Reserved
+
+</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer><!-- #footer -->
+    </div><!-- #page -->
+
+    <script id="jquery-core-js" src="https://prathamfolio.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+    <script id="gsap-js" src="https://prathamfolio.com/wp-content/themes/nayla/js/gsap.js?ver=7.1.5"></script>
+    <script id="barba-js" src="https://prathamfolio.com/wp-content/themes/nayla/js/barba.min.js?ver=7.1.5"></script>
+    <script id="nayla-plugins-js" src="https://prathamfolio.com/wp-content/themes/nayla/js/plugins.js?ver=7.1.5"></script>
+    <script id="nayla-scripts-js" src="https://prathamfolio.com/wp-content/themes/nayla/js/scripts.js?ver=7.1.5"></script>
+    <script id="nayla-elementor-custom-js" src="https://prathamfolio.com/wp-content/plugins/nayla-elementor-extension/assets/js/file.js?ver=7.1.5"></script>
+    <script id="elementor-webpack-runtime-js" src="https://prathamfolio.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+    <script id="elementor-frontend-modules-js" src="https://prathamfolio.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+    <script id="elementor-frontend-js" src="https://prathamfolio.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+    <script id="e-sticky-js" src="https://prathamfolio.com/wp-content/plugins/elementor-pro/assets/lib/sticky/jquery.sticky.min.js?ver=4.3.2"></script>
+    <script id="elementor-pro-frontend-js" src="https://prathamfolio.com/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.2"></script>
+    <script id="bdt-uikit-js" src="https://prathamfolio.com/wp-content/plugins/bdthemes-element-pack/assets/js/bdt-uikit.min.js?ver=3.21.7"></script>
+    <script id="element-pack-helper-js" src="https://prathamfolio.com/wp-content/plugins/bdthemes-element-pack/assets/js/common/helper.min.js?ver=9.9.1"></script>
+    <script id="scroll-trigger-js" src="https://prathamfolio.com/wp-content/plugins/bdthemes-element-pack/assets/vendor/js/ScrollTrigger.min.js?ver=3.12.5"></script>
+</body>
+</html>

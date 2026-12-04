@@ -1,0 +1,18 @@
+{% extends "admin_base.html" %}
+{% block title %}Login - Pratham Folio Admin{% endblock %}
+
+{% block content %}
+<div class="login-card">
+    <h1>Admin Panel</h1>
+    <p class="login-sub">Masukkan password untuk mengubah URL aset gambar.</p>
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form method="post" action="/admin/login" class="login-form">
+        <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password" required autofocus>
+        </label>
+        <button type="submit" class="btn btn-primary">Masuk</button>
+    </form>
+    <p class="login-hint"><a href="/">← Kembali ke situs</a></p>
+</div>
+{% endblock %}
