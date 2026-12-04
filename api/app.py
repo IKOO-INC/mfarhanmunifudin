@@ -178,7 +178,7 @@ def push_overrides_to_vercel(overrides):
 
 app = Flask(__name__,
            template_folder=str(BASE_DIR / "templates"),
-           static_folder=str(BASE_DIR / "static"))
+           static_folder=str(BASE_DIR / "public" / "static"))
 app.secret_key = os.environ.get("SECRET_KEY", "pratham-folio-clone-secret-key")
 
 
