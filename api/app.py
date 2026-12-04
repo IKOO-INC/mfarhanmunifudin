@@ -305,15 +305,18 @@ def admin_api_save():
 @app.route("/api/app", defaults={"subpath": ""}, strict_slashes=False)
 @app.route("/api/app/<path:subpath>")
 def vercel_debug(subpath=""):
-    from flask import jsonify
-    return jsonify({
-        "path": request.path,
-        "script_root": request.script_root,
-        "subpath": subpath,
-        "method": request.method,
-        "query": request.query_string.decode(),
-        "headers": {k: v for k, v in request.headers.items()},
-    })
+    rows = "".join(
+        f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in request.headers.items()
+    )
+    html = f"""<html><body style="font-family:monospace">
+<h3>path: {request.path}</h3>
+<h3>script_root: {request.script_root}</h3>
+<h3>subpath: {subpath}</h3>
+<h3>method: {request.method}</h3>
+<h3>query: {request.query_string.decode()}</h3>
+<table border="1" cellpadding="4">{rows}</table>
+</body></html>"""
+    return html
 
 
 if __name__ == "__main__":
