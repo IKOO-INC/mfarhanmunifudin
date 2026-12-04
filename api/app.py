@@ -304,19 +304,40 @@ def admin_api_save():
 
 @app.route("/api/app", defaults={"subpath": ""}, strict_slashes=False)
 @app.route("/api/app/<path:subpath>")
-def vercel_debug(subpath=""):
-    rows = "".join(
-        f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in request.headers.items()
-    )
-    html = f"""<html><body style="font-family:monospace">
-<h3>path: {request.path}</h3>
-<h3>script_root: {request.script_root}</h3>
-<h3>subpath: {subpath}</h3>
-<h3>method: {request.method}</h3>
-<h3>query: {request.query_string.decode()}</h3>
-<table border="1" cellpadding="4">{rows}</table>
-</body></html>"""
-    return html
+def vercel_entry(subpath=""):
+    """Vercel middleware rewrites requests to /api/app<original-path>.
+
+    Dispatch back to the real Flask routes for the original path.
+    """
+    from werkzeug.exceptions import HTTPException, NotFound, MethodNotAllowed
+
+    inner = "/" + subpath if subpath else "/"
+    adapter = app.url_map.bind(server_name=request.host, script_name="")
+
+    # Try the path as-is, then with/without trailing slash.
+    candidates = [inner]
+    if inner.endswith("/"):
+        candidates.append(inner.rstrip("/") or "/")
+    else:
+        candidates.append(inner + "/")
+
+    last_exc = None
+    for candidate in candidates:
+        try:
+            endpoint, args = adapter.match(candidate, method=request.method)
+        except (NotFound, MethodNotAllowed) as exc:
+            last_exc = exc
+            continue
+        view = app.view_functions.get(endpoint)
+        if view is None or view.__name__ == "vercel_entry":
+            last_exc = NotFound()
+            continue
+        return view(**args)
+
+    # Let Flask render its normal 404/405 page.
+    if last_exc is not None:
+        raise last_exc
+    raise NotFound()
 
 
 if __name__ == "__main__":
