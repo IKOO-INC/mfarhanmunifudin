@@ -302,5 +302,19 @@ def admin_api_save():
     })
 
 
+@app.route("/api/app", defaults={"subpath": ""}, strict_slashes=False)
+@app.route("/api/app/<path:subpath>")
+def vercel_debug(subpath=""):
+    from flask import jsonify
+    return jsonify({
+        "path": request.path,
+        "script_root": request.script_root,
+        "subpath": subpath,
+        "method": request.method,
+        "query": request.query_string.decode(),
+        "headers": {k: v for k, v in request.headers.items()},
+    })
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=True)
