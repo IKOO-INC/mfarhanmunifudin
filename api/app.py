@@ -305,21 +305,29 @@ def admin_api_save():
 @app.route("/api/app", defaults={"subpath": ""}, strict_slashes=False)
 @app.route("/api/app/<path:subpath>")
 def vercel_entry(subpath=""):
-    """Vercel middleware rewrites requests to /api/app<original-path>.
-
-    Dispatch back to the real Flask routes for the original path.
+    """Vercel rewrites all requests to /api/app and provides the original
+    URL in the `x-original-url` header. Dispatch back to the real Flask
+    routes for that original path.
     """
     from werkzeug.exceptions import HTTPException, NotFound, MethodNotAllowed
 
-    inner = "/" + subpath if subpath else "/"
+    # Prefer the original path from Vercel's x-original-url header; fall back
+    # to the path that arrived in the rewritten URL.
+    original = (request.headers.get("x-original-url") or "").strip()
+    if original:
+        original = "/" + original.lstrip("/")
+        if original == "/api/app":
+            original = "/"
+    else:
+        original = "/" + subpath if subpath else "/"
     adapter = app.url_map.bind(server_name=request.host, script_name="")
 
     # Try the path as-is, then with/without trailing slash.
-    candidates = [inner]
-    if inner.endswith("/"):
-        candidates.append(inner.rstrip("/") or "/")
+    candidates = [original]
+    if original.endswith("/"):
+        candidates.append(original.rstrip("/") or "/")
     else:
-        candidates.append(inner + "/")
+        candidates.append(original + "/")
 
     last_exc = None
     for candidate in candidates:
